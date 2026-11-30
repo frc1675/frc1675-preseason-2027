@@ -13,7 +13,20 @@ package frc.robot;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
-  public static class OperatorConstants {
-    public static final int kDriverControllerPort = 0;
+  public static class Drive {
+    public static final double MAXIMUM_VELOCITY_METERS_PER_SECOND = 5.5;
+    public static final double MAXIMUM_ANGULAR_VELOCITY_RADIANS_PER_SECOND = 8;
+
+    public static final double MAXIMUM_VISION_POSE_OVERRIDE_DISTANCE_METERS = 1.0;
+
+    public static final double ROTATION_P = 0.05;
+    public static final double ROTATION_I = 0.001;
+    public static final double ROTATION_D = 0;
+    public static final double ROTATION_TARGET_RANGE_DEGREES = 1.5;
+  }
+
+  public static class Controller {
+    public static final double DEADZONE_CONSTANT = 0.1675;
+    public static final double SCALE_TRANSLATION = 1;
   }
 }

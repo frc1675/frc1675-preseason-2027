@@ -4,13 +4,12 @@
 
 package frc.robot;
 
-import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
-import frc.robot.subsystems.ExampleSubsystem;
+import frc.robot.drive.DriveSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import swervelib.SwerveInputStream;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -20,11 +19,21 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
-  private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
+  private final DriveSubsystem drive =
+      new DriveSubsystem.DriveSubsystemBuilder()
+          .withMaxVelocities(
+              Constants.Drive.MAXIMUM_VELOCITY_METERS_PER_SECOND,
+              Constants.Drive.MAXIMUM_ANGULAR_VELOCITY_RADIANS_PER_SECOND)
+          .withPointingPID(
+              Constants.Drive.ROTATION_P,
+              Constants.Drive.ROTATION_I,
+              Constants.Drive.ROTATION_D,
+              Constants.Drive.ROTATION_TARGET_RANGE_DEGREES)
+          .withVisionProperties(Constants.Drive.MAXIMUM_VISION_POSE_OVERRIDE_DISTANCE_METERS)
+          .build();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
+  private final CommandXboxController driverController = new CommandXboxController(0);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -42,13 +51,22 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    new Trigger(m_exampleSubsystem::exampleCondition)
-        .onTrue(new ExampleCommand(m_exampleSubsystem));
+    SwerveInputStream driveAngularVelocity =
+        SwerveInputStream.of(
+                drive.getSwerveDrive(),
+                driverController::getLeftY,
+                driverController::getLeftX)
+            .withControllerRotationAxis(driverController::getRightX)
+            .deadband(Constants.Controller.DEADZONE_CONSTANT)
+            .scaleTranslation(Constants.Controller.SCALE_TRANSLATION)
+            .allianceRelativeControl(false);
+    drive.setDefaultCommand(drive.driveFieldOriented(driveAngularVelocity));
 
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    driverController.start().onTrue(new InstantCommand(drive::zeroGyroscope, drive));
+
+
+    // Configure your controls here! Example:
+    // driverController.a().onTrue(new InstantCommand(() -> subsystem.doAction()));
   }
 
   /**
@@ -58,6 +76,6 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return Autos.exampleAuto(m_exampleSubsystem);
+    return null;
   }
 }
