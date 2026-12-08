@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.drive.DriveSubsystem;
+import frc.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -31,7 +32,7 @@ public class RobotContainer {
               Constants.Drive.ROTATION_TARGET_RANGE_DEGREES)
           .withVisionProperties(Constants.Drive.MAXIMUM_VISION_POSE_OVERRIDE_DISTANCE_METERS)
           .build();
-
+private final Intake intake = new Intake();
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController driverController = new CommandXboxController(0);
 
@@ -63,8 +64,11 @@ public class RobotContainer {
     drive.setDefaultCommand(drive.driveFieldOriented(driveAngularVelocity));
 
     driverController.start().onTrue(new InstantCommand(drive::zeroGyroscope, drive));
-
-
+    driverController.a().onTrue(new InstantCommand(() -> intake.intake()));
+    driverController.b().onTrue(new InstantCommand(() -> intake.outtake()));
+    
+    driverController.b().onFalse(new InstantCommand(() -> intake.off()));
+    driverController.a().onFalse(new InstantCommand(() -> intake.off()));
     // Configure your controls here! Example:
     // driverController.a().onTrue(new InstantCommand(() -> subsystem.doAction()));
   }
