@@ -29,4 +29,31 @@ public final class Constants {
     public static final double DEADZONE_CONSTANT = 0.1675;
     public static final double SCALE_TRANSLATION = 1;
   }
+
+  public static class Elevator {
+        public static final int ELEVATOR_MOTOR = 13;
+        public static final int ENCODER_A = 9;
+        public static final int ENCODER_B = 8;
+        public static final int ELEVATOR_HOMESWITCH = 7;
+
+        // elevator power/voltage to go up and down
+        public static final double ELEVATOR_MANUAL_UP = 0.1; // positive is up
+        public static final double ELEVATOR_MANUAL_DOWN = -0.1;
+
+        // max voltage that can be provided to the robot
+        public static final double MAX_VOLTAGE = 12.0;
+
+        public static final double ELEVATOR_MAX_ACCELERATION = 4800; // Highest amount of degrees per second square
+        public static final double ELEVATOR_MAX_VELOCITY = 3500; // Degrees per second
+
+        public static final double ELEVATOR_PID_P_COEFFICIENT = 0.002;
+        public static final double ELEVATOR_PID_I_COEFFICIENT = 0;
+        public static final double ELEVATOR_PID_D_COEFFICIENT = 0;
+
+        public static final double LEVEL_ONE_ANGLE = 30;
+        public static final double LEVEL_TWO_ANGLE = 200;
+        public static final double LEVEL_THREE_ANGLE = 1000; // 414
+        public static final double MAX_LIMIT = 1600; // 5.530 inches per revolution
+  }
+
 }
