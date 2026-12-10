@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.drive.DriveSubsystem;
+import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -32,7 +33,9 @@ public class RobotContainer {
               Constants.Drive.ROTATION_TARGET_RANGE_DEGREES)
           .withVisionProperties(Constants.Drive.MAXIMUM_VISION_POSE_OVERRIDE_DISTANCE_METERS)
           .build();
-private final Intake intake = new Intake();
+  private final Intake intake = new Intake();
+  private Elevator elevator;
+
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController driverController = new CommandXboxController(0);
 
@@ -40,6 +43,7 @@ private final Intake intake = new Intake();
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
+    elevator = new Elevator();
   }
 
   /**
@@ -64,11 +68,17 @@ private final Intake intake = new Intake();
     drive.setDefaultCommand(drive.driveFieldOriented(driveAngularVelocity));
 
     driverController.start().onTrue(new InstantCommand(drive::zeroGyroscope, drive));
-    driverController.a().onTrue(new InstantCommand(() -> intake.intake()));
-    driverController.b().onTrue(new InstantCommand(() -> intake.outtake()));
+
+    driverController.leftTrigger().onTrue(new InstantCommand(() -> intake.intake()));
+    driverController.rightTrigger().onTrue(new InstantCommand(() -> intake.outtake()));
     
-    driverController.b().onFalse(new InstantCommand(() -> intake.off()));
-    driverController.a().onFalse(new InstantCommand(() -> intake.off()));
+    driverController.rightTrigger().onFalse(new InstantCommand(() -> intake.off()));
+    driverController.leftTrigger().onFalse(new InstantCommand(() -> intake.off()));
+
+    driverController.a().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_1)));
+    driverController.b().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_2)));
+    driverController.y().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_3)));
+
     // Configure your controls here! Example:
     // driverController.a().onTrue(new InstantCommand(() -> subsystem.doAction()));
   }
