@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.drive.DriveSubsystem;
+import frc.robot.subsystems.Elevator;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -32,6 +33,8 @@ public class RobotContainer {
           .withVisionProperties(Constants.Drive.MAXIMUM_VISION_POSE_OVERRIDE_DISTANCE_METERS)
           .build();
 
+  private Elevator elevator;
+
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController driverController = new CommandXboxController(0);
 
@@ -39,6 +42,7 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
+    elevator = new Elevator();
   }
 
   /**
@@ -64,7 +68,11 @@ public class RobotContainer {
 
     driverController.start().onTrue(new InstantCommand(drive::zeroGyroscope, drive));
 
-
+    driverController.a().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_1)));
+    driverController.b().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_2)));
+    driverController.y().onTrue(new InstantCommand(() -> elevator.setTarget(Elevator.ElevatorLevel.LEVEL_3)));
+    
+    
     // Configure your controls here! Example:
     // driverController.a().onTrue(new InstantCommand(() -> subsystem.doAction()));
   }
