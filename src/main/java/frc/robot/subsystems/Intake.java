@@ -20,8 +20,8 @@ public class Intake extends SubsystemBase {
   private final double INTAKE_POWER = 12 * 0.2;
   private final double OUTTAKE_POWER = -12 * 0.2;
   private final double IDLE_POWER = 0;
-  private SparkMax motorLeft = new SparkMax(9, MotorType.kBrushless);
-  private SparkMax motorRight = new SparkMax(10, MotorType.kBrushless);
+  private SparkMax motorLeft = new SparkMax(31, MotorType.kBrushless);
+  private SparkMax motorRight = new SparkMax(32, MotorType.kBrushless);
 private State currentState=State.IDLE;
 
   enum State{
@@ -54,7 +54,7 @@ currentState=State.OUTTAKING;
 }
 
 
-public void stop(){
+public void inert(){
   currentState=State.IDLE;
 }
 }
