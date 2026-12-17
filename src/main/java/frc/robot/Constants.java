@@ -50,9 +50,9 @@ public final class Constants {
         public static final double ELEVATOR_PID_I_COEFFICIENT = 0;
         public static final double ELEVATOR_PID_D_COEFFICIENT = 0;
 
-        public static final double LEVEL_ONE_ANGLE = 30;
-        public static final double LEVEL_TWO_ANGLE = 200;
-        public static final double LEVEL_THREE_ANGLE = 1000; // 414
+        public static final double LEVEL_ONE_ANGLE = 51;
+        public static final double LEVEL_TWO_ANGLE = 442;
+        public static final double LEVEL_THREE_ANGLE = 847; // 414
         public static final double MAX_LIMIT = 1600; // 5.530 inches per revolution
   }
 
